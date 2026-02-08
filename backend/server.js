@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
@@ -5,60 +6,12 @@ const { v4: uuidv4 } = require("uuid");
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, { 
+const io = new Server(server, {
   cors: { origin: "*" },
   maxHttpBufferSize: 1e8 // 100MB
 });
 
 const tasks = new Map();
-
-const addSampleTasks = () => {
-  const sampleTasks = [
-    {
-      id: uuidv4(),
-      title: "Setup project structure",
-      description: "Initialize the React app with Vite",
-      column: "done",
-      priority: "high",
-      category: "feature",
-      attachments: [],
-      createdAt: Date.now()
-    },
-    {
-      id: uuidv4(),
-      title: "Implement drag and drop",
-      description: "Add DnD-kit for task movement",
-      column: "in-progress",
-      priority: "high",
-      category: "feature",
-      attachments: [],
-      createdAt: Date.now()
-    },
-    {
-      id: uuidv4(),
-      title: "Add unit tests",
-      description: "Write Vitest tests for components",
-      column: "todo",
-      priority: "medium",
-      category: "enhancement",
-      attachments: [],
-      createdAt: Date.now()
-    },
-    {
-      id: uuidv4(),
-      title: "Fix styling issues",
-      description: "Resolve CSS layout bugs on mobile",
-      column: "todo",
-      priority: "low",
-      category: "bug",
-      attachments: [],
-      createdAt: Date.now()
-    }
-  ];
-  sampleTasks.forEach(task => tasks.set(task.id, task));
-};
-
-addSampleTasks();
 
 io.on("connection", (socket) => {
   console.log("A user connected:", socket.id);
@@ -110,4 +63,5 @@ io.on("connection", (socket) => {
   });
 });
 
-server.listen(5000, () => console.log("Server running on port 5000"));
+const PORT = process.env.PORT || 5000;
+server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
