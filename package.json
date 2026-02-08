@@ -1,0 +1,21 @@
+{
+  "name": "websocket-kanban-board",
+  "version": "1.0.0",
+  "description": "Real-time Kanban board with WebSocket sync",
+  "scripts": {
+    "start": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd backend && npm start",
+    "client": "cd frontend && npm run dev",
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"yellow,cyan\" \"npm run server\" \"npm run client\"",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "test": "cd frontend && npm run test",
+    "test:e2e": "cd frontend && npm run test:e2e",
+    "build": "cd frontend && npm run build"
+  },
+  "keywords": ["kanban", "websocket", "react", "socket.io"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

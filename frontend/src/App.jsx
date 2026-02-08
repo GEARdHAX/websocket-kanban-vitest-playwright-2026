@@ -1,12 +1,16 @@
 import React from "react";
+import { TaskProvider } from "./context/TaskContext";
 import KanbanBoard from "./components/KanbanBoard";
+import "./styles.css";
 
 function App() {
   return (
-    <div className="App">
-      <h1>Real-time Kanban Board</h1>
-      <KanbanBoard />
-    </div>
+    <TaskProvider>
+      <div className="App">
+        <h1>Real-time Kanban Board</h1>
+        <KanbanBoard />
+      </div>
+    </TaskProvider>
   );
 }
 
